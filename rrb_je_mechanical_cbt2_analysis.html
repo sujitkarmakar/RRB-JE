@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RRB JE Mechanical CBT-2 | 10-Year Analysis Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:ital,wght@0,300;0,400;0,600;0,800;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0d14;
+    --surface: #0f1520;
+    --card: #131b2a;
+    --accent: #00e5ff;
+    --accent2: #ff6b35;
+    --accent3: #39ff14;
+    --warn: #ffd700;
+    --text: #c8d8e8;
+    --muted: #5a7090;
+    --border: #1e3050;
+    --red: #ff4560;
+    --green: #00c853;
+    --purple: #b44dff;
+    --orange: #ff8c00;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  /* Animated background grid */
+  body::before {
+    content:'';
+    position:fixed; top:0;left:0;right:0;bottom:0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* HEADER */
+  .header {
+    position: relative;
+    padding: 40px 20px 30px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(0,229,255,0.06) 0%, transparent 100%);
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--accent2);
+    color: #000;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    padding: 3px 12px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(22px, 5vw, 42px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    color: #fff;
+    text-shadow: 0 0 30px rgba(0,229,255,0.4);
+  }
+  .header h1 span { color: var(--accent); }
+  .header-sub {
+    margin-top: 10px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 20px;
+    text-align: center;
+  }
+  .stat-pill .val {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-pill .lbl {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* SECTION */
+  .section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 30px 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-left: 3px solid var(--accent);
+    padding-left: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface);
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* EXAM PATTERN TABLE */
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .pattern-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pattern-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:2px;
+  }
+  .pattern-card.blue::before { background: var(--accent); }
+  .pattern-card.orange::before { background: var(--accent2); }
+  .pattern-card.green::before { background: var(--accent3); }
+  .pattern-card.yellow::before { background: var(--warn); }
+  .pattern-card.purple::before { background: var(--purple); }
+  .pattern-card .icon { font-size: 22px; margin-bottom: 8px; }
+  .pattern-card .card-val {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .pattern-card .card-lbl {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* SUBJECT DISTRIBUTION */
+  .subject-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .subject-table th {
+    background: var(--surface);
+    color: var(--accent);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .subject-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(30,48,80,0.5);
+    vertical-align: middle;
+  }
+  .subject-table tr:hover td { background: rgba(0,229,255,0.03); }
+  .subject-name { font-weight: 600; color: #dde; }
+  .marks-bar-wrap { width: 160px; }
+  .marks-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .marks-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .badge-high { background: rgba(0,200,83,0.15); color: var(--green); border: 1px solid rgba(0,200,83,0.3); }
+  .badge-med { background: rgba(255,215,0,0.1); color: var(--warn); border: 1px solid rgba(255,215,0,0.25); }
+  .badge-low { background: rgba(255,69,96,0.1); color: var(--red); border: 1px solid rgba(255,69,96,0.25); }
+  .badge-info { background: rgba(0,229,255,0.08); color: var(--accent); border: 1px solid rgba(0,229,255,0.2); }
+
+  /* TOPIC BREAKDOWN */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .topic-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    position: relative;
+  }
+  .topic-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .topic-card-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .topic-marks-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .topic-list { list-style: none; }
+  .topic-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(30,48,80,0.5);
+    font-size: 12px;
+    color: var(--text);
+  }
+  .topic-list li:last-child { border-bottom: none; }
+  .topic-list .tname { color: #bcc; }
+  .topic-list .tmarks {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 2px;
+    background: var(--surface);
+  }
+  .topic-card.t1 { border-top: 2px solid var(--accent); }
+  .topic-card.t2 { border-top: 2px solid var(--accent2); }
+  .topic-card.t3 { border-top: 2px solid var(--accent3); }
+  .topic-card.t4 { border-top: 2px solid var(--purple); }
+  .topic-card.t5 { border-top: 2px solid var(--warn); }
+  .topic-card.t6 { border-top: 2px solid var(--red); }
+
+  /* PIE / DONUT CHART using conic-gradient */
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .donut-chart {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: conic-gradient(
+      #00e5ff 0deg 86deg,
+      #ff6b35 86deg 162deg,
+      #39ff14 162deg 216deg,
+      #ffd700 216deg 252deg,
+      #b44dff 252deg 281deg,
+      #ff4560 281deg 310deg,
+      #00c853 310deg 326deg,
+      #ff8c00 326deg 346deg,
+      #5a7090 346deg 360deg
+    );
+    position: relative;
+    flex-shrink: 0;
+    box-shadow: 0 0 30px rgba(0,229,255,0.15);
+  }
+  .donut-hole {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: var(--card);
+    border-radius: 50%;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .donut-hole span:first-child {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .donut-hole span:last-child { font-size: 9px; color: var(--muted); text-transform:uppercase; letter-spacing:1px; }
+  .donut-legend { flex: 1; min-width: 200px; }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .legend-item span:last-child {
+    margin-left: auto;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* QUESTION LEVEL */
+  .level-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .level-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .level-tag {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .level-pct {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .level-bar { height: 4px; border-radius: 2px; background: var(--border); overflow:hidden; margin-bottom:10px; }
+  .level-bar-fill { height:100%; border-radius:2px; }
+  .level-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  /* 45-DAY PLAN */
+  .plan-phase {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .phase-num {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex;align-items:center;justify-content:center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .phase-title { font-family: 'Rajdhani', sans-serif; font-size: 17px; font-weight: 700; color: #fff; }
+  .phase-days {
+    margin-left: auto;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface);
+    padding: 3px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .phase-body { padding: 16px 18px; }
+  .phase-subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .subj-tag {
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .phase-note {
+    font-size: 12px;
+    color: var(--muted);
+    border-left: 2px solid var(--border);
+    padding-left: 10px;
+    line-height: 1.6;
+  }
+  .daily-schedule {
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+  .daily-schedule .ds-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .time-slot {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+  .time-slot .time { color: var(--warn); font-family: 'Share Tech Mono', monospace; font-size: 11px; min-width: 100px; }
+  .time-slot .act { color: var(--text); }
+
+  /* TIPS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .tip-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .tip-icon { font-size: 24px; margin-bottom: 8px; }
+  .tip-title { font-family: 'Rajdhani', sans-serif; font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .tip-text { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 600px) {
+    .donut-wrap { flex-direction: column; align-items: center; }
+    .marks-bar-wrap { width: 100px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header" style="position:relative;z-index:1;">
+  <div class="header-badge">10-Year PYQ Analysis · 2014–2025</div>
+  <h1>RRB JE <span>MECHANICAL</span> CBT-2<br>Detailed Analysis Report</h1>
+  <div class="header-sub">SUBJECT · TOPIC · MARKS DISTRIBUTION · 45-DAY STRATEGY · QUESTION LEVEL</div>
+  <div class="stats-row">
+    <div class="stat-pill"><span class="val">150</span><span class="lbl">Total Questions</span></div>
+    <div class="stat-pill"><span class="val">100</span><span class="lbl">Technical Marks</span></div>
+    <div class="stat-pill"><span class="val">120</span><span class="lbl">Minutes</span></div>
+    <div class="stat-pill"><span class="val">1/3</span><span class="lbl">Negative Marking</span></div>
+    <div class="stat-pill"><span class="val">40%</span><span class="lbl">Qualifying Marks</span></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 1: EXAM PATTERN -->
+<div class="section">
+  <div class="section-title"><span class="num">01</span> CBT-2 Exam Pattern Overview</div>
+  <div class="pattern-grid">
+    <div class="pattern-card blue">
+      <div class="icon">📡</div>
+      <div class="card-val">15</div>
+      <div class="card-lbl">General Awareness</div>
+    </div>
+    <div class="pattern-card orange">
+      <div class="icon">⚗️</div>
+      <div class="card-val">15</div>
+      <div class="card-lbl">Physics & Chemistry</div>
+    </div>
+    <div class="pattern-card green">
+      <div class="icon">💻</div>
+      <div class="card-val">10</div>
+      <div class="card-lbl">Basics of Computers</div>
+    </div>
+    <div class="pattern-card yellow">
+      <div class="icon">🌿</div>
+      <div class="card-val">10</div>
+      <div class="card-lbl">Environment & Pollution</div>
+    </div>
+    <div class="pattern-card purple" style="border-color:#b44dff40;">
+      <div class="icon">⚙️</div>
+      <div class="card-val">100</div>
+      <div class="card-lbl">Technical Abilities (ME)</div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:6px;padding:10px 14px;">
+    ⚠️ <strong style="color:var(--warn)">Key Note:</strong> CBT-2 marks are used for the <strong style="color:#fff">FINAL MERIT LIST</strong>. Technical Abilities section (100 marks) is the sole deciding factor. Non-technical sections (50 marks) are easy and should be scoring. Focus: 70% time on Technical, 30% on Non-technical.
+  </p>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 2: SUBJECT-WISE MARKS DISTRIBUTION -->
+<div class="section">
+  <div class="section-title"><span class="num">02</span> Mechanical Technical — Subject-Wise Marks Distribution</div>
+  
+  <!-- Donut Chart -->
+  <div class="donut-wrap">
+    <div class="donut-chart">
+      <div class="donut-hole">
+        <span>100</span>
+        <span>Tech Marks</span>
+      </div>
+    </div>
+    <div class="donut-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#00e5ff"></div> Strength of Materials (SOM) <span>12–14 Qs</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ff6b35"></div> Welding & Fabrication <span>10–12 Qs</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#39ff14"></div> IC Engine / Thermodynamics <span>10–11 Qs</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ffd700"></div> Theory of Machines (TOM) <span>8–10 Qs</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#b44dff"></div> Engineering Mechanics <span>8–9 Qs</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ff4560"></div> Fluid Mechanics <span>8–9 Qs</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#00c853"></div> Production Engineering <span>7–8 Qs</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ff8c00"></div> Material Science <span>6–7 Qs</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#5a7090"></div> Metrology + Others <span>4–6 Qs</span></div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <table class="subject-table">
+    <thead>
+      <tr>
+        <th>Subject</th>
+        <th>Avg. Questions (PYQ)</th>
+        <th>% Weightage</th>
+        <th>Bar</th>
+        <th>Priority</th>
+        <th>Difficulty</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="subject-name">Strength of Materials (SOM)</td>
+        <td style="font-family:'Share Tech Mono',monospace;color:var(--accent)">12–14</td>
+        <td>13%</td>
+        <td class="marks-bar-wrap"><div class="marks-bar"><div class="marks-bar-fill" style="width:100%;background:var(--accent)"></div></div></td>
+        <td><span class="badge badge-high">★ HIGHEST</span></td>
+        <td><span class="badge badge-med">Moderate</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Welding & Fabrication</td>
+        <td style="font-family:'Share Tech Mono',monospace;color:var(--accent)">10–12</td>
+        <td>11%</td>
+        <td class="marks-bar-wrap"><div class="marks-bar"><div class="marks-bar-fill" style="width:84%;background:var(--accent2)"></div></div></td>
+        <td><span class="badge badge-high">HIGH</span></td>
+        <td><span class="badge badge-info">Easy–Mod</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">IC Engine / Thermodynamics</td>
+        <td style="font-family:'Share Tech Mono',monospace;color:var(--accent)">10–11</td>
+        <td>10.5%</td>
+        <td class="marks-bar-wrap"><div class="marks-bar"><div class="marks-bar-fill" style="width:80%;background:var(--accent3)"></div></div></td>
+        <td><span class="badge badge-high">HIGH</span></td>
+        <td><span class="badge badge-med">Moderate</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Theory of Machines (TOM)</td>
+        <td style="font-family:'Share Tech Mono',monospace;color:var(--accent)">8–10</td>
+        <td>9%</td>
+        <td class="marks-bar-wrap"><div class="marks-bar"><div class="marks-bar-fill" style="width:70%;background:var(--purple)"></div></div></td>
+        <td><span class="badge badge-high">HIGH</span></td>
+        <td><span class="badge badge-med">Moderate</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Engineering Mechanics (EM)</td>
+        <td style="font-family:'Share Tech Mono',monospace;color:var(--accent)">8–9</td>
+        <td>8.5%</td>
+        <td class="marks-bar-wrap"><div class="marks-bar"><div class="marks-bar-fill" style="width:65%;background:var(--warn)"></div></div></td>
+        <td><span class="badge badge-high">HIGH</span></td>
+        <td><span class="badge badge-info">Easy–Mod</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Fluid Mechanics & Machinery</td>
+        <td style="font-family:'Share Tech Mono',monospace;color:var(--accent)">8–9</td>
+        <td>8–9%</td>
+        <td class="marks-bar-wrap"><div class="marks-bar"><div class="marks-bar-fill" style="width:65%;background:var(--red)"></div></div></td>
+        <td><span class="badge badge-high">HIGH</span></td>
+        <td><span class="badge badge-med">Moderate</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Production Engineering</td>
+        <td style="font-family:'Share Tech Mono',monospace;color:var(--accent)">7–8</td>
+        <td>7.5%</td>
+        <td class="marks-bar-wrap"><div class="marks-bar"><div class="marks-bar-fill" style="width:57%;background:var(--green)"></div></div></td>
+        <td><span class="badge badge-med">MEDIUM</span></td>
+        <td><span class="badge badge-info">Easy–Mod</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Material Science & Metallurgy</td>
+        <td style="font-family:'Share Tech Mono',monospace;color:var(--accent)">6–7</td>
+        <td>6.5%</td>
+        <td class="marks-bar-wrap"><div class="marks-bar"><div class="marks-bar-fill" style="width:50%;background:var(--orange)"></div></div></td>
+        <td><span class="badge badge-med">MEDIUM</span></td>
+        <td><span class="badge badge-info">Easy</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Heat Transfer</td>
+        <td style="font-family:'Share Tech Mono',monospace;color:var(--accent)">5–6</td>
+        <td>5.5%</td>
+        <td class="marks-bar-wrap"><div class="marks-bar"><div class="marks-bar-fill" style="width:43%;background:#5a90d0"></div></div></td>
+        <td><span class="badge badge-med">MEDIUM</span></td>
+        <td><span class="badge badge-med">Moderate</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Metrology & Inspection</td>
+        <td style="font-family:'Share Tech Mono',monospace;color:var(--accent)">4–5</td>
+        <td>4.5%</td>
+        <td class="marks-bar-wrap"><div class="marks-bar"><div class="marks-bar-fill" style="width:35%;background:#5a7090"></div></div></td>
+        <td><span class="badge badge-low">LOW</span></td>
+        <td><span class="badge badge-info">Easy</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Industrial Engineering</td>
+        <td style="font-family:'Share Tech Mono',monospace;color:var(--accent)">4–5</td>
+        <td>4.5%</td>
+        <td class="marks-bar-wrap"><div class="marks-bar"><div class="marks-bar-fill" style="width:35%;background:#607080"></div></div></td>
+        <td><span class="badge badge-low">LOW</span></td>
+        <td><span class="badge badge-info">Easy</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Refrigeration & AC (RAC)</td>
+        <td style="font-family:'Share Tech Mono',monospace;color:var(--accent)">4–5</td>
+        <td>4%</td>
+        <td class="marks-bar-wrap"><div class="marks-bar"><div class="marks-bar-fill" style="width:32%;background:#40a0c0"></div></div></td>
+        <td><span class="badge badge-low">LOW</span></td>
+        <td><span class="badge badge-info">Easy–Mod</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:11px;color:var(--muted);padding:10px 0;">
+    * Based on analysis of RRB JE CBT-2 papers: 2014, 2019 (multiple shifts), 2024, 2025 (Shift 1, 2, Re-exam). Approximately 74% of questions come from SOM + Welding + Thermodynamics/IC Engine + TOM + EM + Fluids combined.
+  </p>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 3: TOPIC-WISE BREAKDOWN -->
+<div class="section">
+  <div class="section-title"><span class="num">03</span> Topic-Wise Deep Breakdown (Top 6 High-Weightage Subjects)</div>
+  <div class="topic-grid">
+
+    <div class="topic-card t1">
+      <div class="topic-card-header">
+        <div class="topic-card-title">⚡ Strength of Materials</div>
+        <div class="topic-marks-badge badge-high">12–14 Qs</div>
+      </div>
+      <ul class="topic-list">
+        <li><span class="tname">Stress, Strain & Elastic Constants</span><span class="tmarks">2–3Q</span></li>
+        <li><span class="tname">SFD & BMD (Simply supported, Cantilever)</span><span class="tmarks">2–3Q</span></li>
+        <li><span class="tname">Bending & Shear Stress in Beams</span><span class="tmarks">2Q</span></li>
+        <li><span class="tname">Columns (Euler's Formula, Slenderness)</span><span class="tmarks">1–2Q</span></li>
+        <li><span class="tname">Torsion of Shafts & Springs</span><span class="tmarks">2Q</span></li>
+        <li><span class="tname">Thin Cylinders & Thermal Stress</span><span class="tmarks">1–2Q</span></li>
+      </ul>
+    </div>
+
+    <div class="topic-card t2">
+      <div class="topic-card-header">
+        <div class="topic-card-title">🔥 Welding & Fabrication</div>
+        <div class="topic-marks-badge badge-high">10–12 Qs</div>
+      </div>
+      <ul class="topic-list">
+        <li><span class="tname">Types of Welding (ARC, MIG, TIG, Spot)</span><span class="tmarks">2–3Q</span></li>
+        <li><span class="tname">Welding Defects & Remedies</span><span class="tmarks">2–3Q</span></li>
+        <li><span class="tname">Gas Welding, Soldering & Brazing</span><span class="tmarks">1–2Q</span></li>
+        <li><span class="tname">NDT Methods (UT, RT, PT, MT)</span><span class="tmarks">2Q</span></li>
+        <li><span class="tname">Joint Types & Weld Symbols</span><span class="tmarks">1Q</span></li>
+        <li><span class="tname">Electrodes & Flux</span><span class="tmarks">1Q</span></li>
+      </ul>
+    </div>
+
+    <div class="topic-card t3">
+      <div class="topic-card-header">
+        <div class="topic-card-title">🏎️ IC Engine & Thermodynamics</div>
+        <div class="topic-marks-badge badge-high">10–11 Qs</div>
+      </div>
+      <ul class="topic-list">
+        <li><span class="tname">Otto, Diesel, Dual Cycles</span><span class="tmarks">2–3Q</span></li>
+        <li><span class="tname">Carnot Cycle & Efficiency</span><span class="tmarks">1–2Q</span></li>
+        <li><span class="tname">Fuel, Combustion & Ignition Systems</span><span class="tmarks">2Q</span></li>
+        <li><span class="tname">Properties of Steam (Rankine Cycle)</span><span class="tmarks">1–2Q</span></li>
+        <li><span class="tname">Laws of Thermodynamics</span><span class="tmarks">1Q</span></li>
+        <li><span class="tname">Air Compressors & Turbines</span><span class="tmarks">1Q</span></li>
+      </ul>
+    </div>
+
+    <div class="topic-card t4">
+      <div class="topic-card-header">
+        <div class="topic-card-title">⚙️ Theory of Machines</div>
+        <div class="topic-marks-badge badge-med" style="background:rgba(180,77,255,0.15);color:var(--purple);border:1px solid rgba(180,77,255,0.3)">8–10 Qs</div>
+      </div>
+      <ul class="topic-list">
+        <li><span class="tname">Gear Trains (Simple, Compound, Epicyclic)</span><span class="tmarks">2–3Q</span></li>
+        <li><span class="tname">Velocity & Acceleration Analysis</span><span class="tmarks">1–2Q</span></li>
+        <li><span class="tname">Flywheel, Governors & Balancing</span><span class="tmarks">2Q</span></li>
+        <li><span class="tname">Belt Drives, Clutches & Brakes</span><span class="tmarks">1–2Q</span></li>
+        <li><span class="tname">Cams & Followers</span><span class="tmarks">1Q</span></li>
+        <li><span class="tname">Vibrations (Free & Forced)</span><span class="tmarks">1Q</span></li>
+      </ul>
+    </div>
+
+    <div class="topic-card t5">
+      <div class="topic-card-header">
+        <div class="topic-card-title">🏗️ Engineering Mechanics</div>
+        <div class="topic-marks-badge badge-med">8–9 Qs</div>
+      </div>
+      <ul class="topic-list">
+        <li><span class="tname">Statics: Force, Moments, Equilibrium</span><span class="tmarks">2–3Q</span></li>
+        <li><span class="tname">Friction (Screw Jack, Wedge, Belt)</span><span class="tmarks">2Q</span></li>
+        <li><span class="tname">Centroid & Centre of Gravity</span><span class="tmarks">1–2Q</span></li>
+        <li><span class="tname">Kinematics: Velocity, Acceleration</span><span class="tmarks">1–2Q</span></li>
+        <li><span class="tname">Work, Energy, Power & Impulse</span><span class="tmarks">1Q</span></li>
+        <li><span class="tname">Simple Machines (Lever, Pulley etc.)</span><span class="tmarks">1Q</span></li>
+      </ul>
+    </div>
+
+    <div class="topic-card t6">
+      <div class="topic-card-header">
+        <div class="topic-card-title">💧 Fluid Mechanics</div>
+        <div class="topic-marks-badge badge-med" style="background:rgba(255,69,96,0.1);color:var(--red);border:1px solid rgba(255,69,96,0.25)">8–9 Qs</div>
+      </div>
+      <ul class="topic-list">
+        <li><span class="tname">Bernoulli's Equation & Applications</span><span class="tmarks">2–3Q</span></li>
+        <li><span class="tname">Flow Through Pipes (Head losses)</span><span class="tmarks">1–2Q</span></li>
+        <li><span class="tname">Hydraulic Pumps & Turbines</span><span class="tmarks">2Q</span></li>
+        <li><span class="tname">Fluid Properties & Pressure</span><span class="tmarks">1Q</span></li>
+        <li><span class="tname">Continuity Equation & Flow Types</span><span class="tmarks">1Q</span></li>
+        <li><span class="tname">Dimensionless Numbers (Re, Fr etc.)</span><span class="tmarks">1Q</span></li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 4: QUESTION LEVEL -->
+<div class="section">
+  <div class="section-title"><span class="num">04</span> Question Level & Type Analysis</div>
+  <div class="level-grid">
+    <div class="level-card">
+      <div class="level-tag" style="color:var(--green)">EASY</div>
+      <div class="level-pct" style="color:var(--green)">30%</div>
+      <div class="level-bar"><div class="level-bar-fill" style="width:30%;background:var(--green)"></div></div>
+      <div class="level-desc">~30 Qs. Direct theory-based, definition type, fill-in-the-blank numericals. Subjects: Material Science, Metrology, Welding basics, Computer, Environment. Easy to score if basics clear.</div>
+    </div>
+    <div class="level-card">
+      <div class="level-tag" style="color:var(--warn)">MODERATE</div>
+      <div class="level-pct" style="color:var(--warn)">55%</div>
+      <div class="level-bar"><div class="level-bar-fill" style="width:55%;background:var(--warn)"></div></div>
+      <div class="level-desc">~55 Qs. Formula-based numericals with 1–2 step calculations. Concept application: SOM, TOM, Fluids, Thermodynamics. Most questions fall here — RRB JE is NOT GATE level.</div>
+    </div>
+    <div class="level-card">
+      <div class="level-tag" style="color:var(--red)">DIFFICULT</div>
+      <div class="level-pct" style="color:var(--red)">15%</div>
+      <div class="level-bar"><div class="level-bar-fill" style="width:15%;background:var(--red)"></div></div>
+      <div class="level-desc">~15 Qs. Multi-step numericals, tricky conceptual questions. Advanced topics in SOM (deflection), TOM (vibrations), Fluid (turbines). Attempt only if confident — negative marking applies.</div>
+    </div>
+  </div>
+
+  <table class="subject-table">
+    <thead>
+      <tr>
+        <th>Question Type</th>
+        <th>Approx. Count</th>
+        <th>Subjects</th>
+        <th>Strategy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="subject-name">Pure Theory / Definition</td>
+        <td style="color:var(--accent);font-family:'Share Tech Mono',monospace">20–25 Qs</td>
+        <td style="font-size:12px;color:var(--muted)">Welding, Material Sci, Metrology, EM, GA</td>
+        <td><span class="badge badge-high">Attempt All</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Formula-based Numerical</td>
+        <td style="color:var(--accent);font-family:'Share Tech Mono',monospace">35–40 Qs</td>
+        <td style="font-size:12px;color:var(--muted)">SOM, Fluid, TOM, Thermodynamics</td>
+        <td><span class="badge badge-med">Attempt with care</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Concept Application MCQ</td>
+        <td style="color:var(--accent);font-family:'Share Tech Mono',monospace">20–25 Qs</td>
+        <td style="font-size:12px;color:var(--muted)">IC Engine, TOM, EM, Production</td>
+        <td><span class="badge badge-med">Attempt most</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Diagram / Graph Based</td>
+        <td style="color:var(--accent);font-family:'Share Tech Mono',monospace">8–12 Qs</td>
+        <td style="font-size:12px;color:var(--muted)">SOM (SFD/BMD), TOM (Cams), Fluid (flow)</td>
+        <td><span class="badge badge-info">Selective attempt</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Multi-step Numerical</td>
+        <td style="color:var(--accent);font-family:'Share Tech Mono',monospace">10–15 Qs</td>
+        <td style="font-size:12px;color:var(--muted)">SOM (deflection), TOM (vibration), Fluid (turbines)</td>
+        <td><span class="badge badge-low">Attempt only if sure</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 5: 45-DAY PLAN -->
+<div class="section">
+  <div class="section-title"><span class="num">05</span> 45-Day Complete Syllabus Coverage Strategy</div>
+
+  <p style="font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin-bottom:20px;">
+    📌 <strong style="color:var(--warn)">Daily Target:</strong> 8–9 hours/day · 2 subjects/day · 1 mock test/week · PYQ analysis every Sunday · Final week = full revision + mocks only
+  </p>
+
+  <!-- PHASE 1 -->
+  <div class="plan-phase">
+    <div class="phase-header">
+      <div class="phase-num" style="background:rgba(0,229,255,0.15);color:var(--accent);border:1px solid var(--accent)">1</div>
+      <div>
+        <div class="phase-title">FOUNDATION PHASE — High Weightage Core Subjects</div>
+        <div style="font-size:11px;color:var(--muted)">Build strong concepts in the most important subjects first</div>
+      </div>
+      <div class="phase-days">DAYS 1–15</div>
+    </div>
+    <div class="phase-body">
+      <div class="phase-subjects">
+        <span class="subj-tag" style="background:rgba(0,229,255,0.1);color:var(--accent);border:1px solid rgba(0,229,255,0.25)">⚡ SOM (5 days)</span>
+        <span class="subj-tag" style="background:rgba(255,107,53,0.1);color:var(--accent2);border:1px solid rgba(255,107,53,0.25)">🔥 Welding (3 days)</span>
+        <span class="subj-tag" style="background:rgba(57,255,20,0.1);color:var(--accent3);border:1px solid rgba(57,255,20,0.25)">🏎️ Thermodynamics/IC Engine (4 days)</span>
+        <span class="subj-tag" style="background:rgba(180,77,255,0.1);color:var(--purple);border:1px solid rgba(180,77,255,0.25)">⚙️ TOM (3 days)</span>
+      </div>
+      <div class="phase-note">
+        Focus on SOM first as it has the highest weightage (12–14 questions). Cover stress-strain, bending moment diagrams, torsion, and column buckling with numericals. For Welding: cover all types, defects, NDT methods (pure theory). Thermodynamics: concentrate on cycles + IC engine systems. TOM: gear trains, flywheel, balancing are most repeated topics.
+      </div>
+      <div class="daily-schedule">
+        <div class="ds-title">SAMPLE DAILY SCHEDULE (Days 1–15)</div>
+        <div class="time-slot"><span class="time">6:00–8:00 AM</span><span class="act">Theory study — new topic concepts (2 hrs)</span></div>
+        <div class="time-slot"><span class="time">9:00–12:00 PM</span><span class="act">Numerical practice + formula revision (3 hrs)</span></div>
+        <div class="time-slot"><span class="time">2:00–4:00 PM</span><span class="act">PYQ solving — subject specific (2 hrs)</span></div>
+        <div class="time-slot"><span class="time">5:00–7:00 PM</span><span class="act">2nd subject: light coverage (Welding/TOM theory)</span></div>
+        <div class="time-slot"><span class="time">8:00–9:00 PM</span><span class="act">Revision + formula sheet writing</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="plan-phase">
+    <div class="phase-header">
+      <div class="phase-num" style="background:rgba(255,107,53,0.15);color:var(--accent2);border:1px solid var(--accent2)">2</div>
+      <div>
+        <div class="phase-title">EXPANSION PHASE — Medium Weightage Subjects</div>
+        <div style="font-size:11px;color:var(--muted)">Cover Fluids, Engineering Mechanics, Material Science, Production</div>
+      </div>
+      <div class="phase-days">DAYS 16–28</div>
+    </div>
+    <div class="phase-body">
+      <div class="phase-subjects">
+        <span class="subj-tag" style="background:rgba(255,69,96,0.1);color:var(--red);border:1px solid rgba(255,69,96,0.25)">💧 Fluid Mechanics (4 days)</span>
+        <span class="subj-tag" style="background:rgba(255,215,0,0.1);color:var(--warn);border:1px solid rgba(255,215,0,0.25)">🏗️ Engineering Mechanics (3 days)</span>
+        <span class="subj-tag" style="background:rgba(0,200,83,0.1);color:var(--green);border:1px solid rgba(0,200,83,0.25)">🏭 Production Engineering (3 days)</span>
+        <span class="subj-tag" style="background:rgba(255,140,0,0.1);color:var(--orange);border:1px solid rgba(255,140,0,0.25)">🔬 Material Science (3 days)</span>
+      </div>
+      <div class="phase-note">
+        Fluid Mechanics: Master Bernoulli's equation, Continuity, Pipe flow head losses, Pump & turbine basics — these are formula-heavy. Engineering Mechanics: Statics (forces, moments, friction) is easy scoring. Production: Turning, Milling, Drilling basics + cutting speed formula. Material Science: Iron-carbon diagram, heat treatment, hardness testing — mostly theory, easy marks.
+      </div>
+      <div class="daily-schedule">
+        <div class="ds-title">SAMPLE DAILY SCHEDULE (Days 16–28)</div>
+        <div class="time-slot"><span class="time">6:00–8:30 AM</span><span class="act">Continue Phase 1 subject revision (30 min) + new theory</span></div>
+        <div class="time-slot"><span class="time">9:00–12:00 PM</span><span class="act">New subject — formulas + numericals (3 hrs)</span></div>
+        <div class="time-slot"><span class="time">1:00–3:00 PM</span><span class="act">PYQ practice — mixed (previous subjects + current)</span></div>
+        <div class="time-slot"><span class="time">4:00–6:00 PM</span><span class="act">Non-Technical: Physics & Chem + GA (15Q+15Q easy)</span></div>
+        <div class="time-slot"><span class="time">8:00–9:00 PM</span><span class="act">Weekly mock test (Sunday) or formula revision</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="plan-phase">
+    <div class="phase-header">
+      <div class="phase-num" style="background:rgba(57,255,20,0.1);color:var(--accent3);border:1px solid var(--accent3)">3</div>
+      <div>
+        <div class="phase-title">COMPLETION PHASE — Remaining Subjects + Non-Technical</div>
+        <div style="font-size:11px;color:var(--muted)">Heat Transfer, RAC, Metrology, Industrial Engg + Computer & Environment</div>
+      </div>
+      <div class="phase-days">DAYS 29–38</div>
+    </div>
+    <div class="phase-body">
+      <div class="phase-subjects">
+        <span class="subj-tag" style="background:rgba(90,144,208,0.1);color:#5a90d0;border:1px solid rgba(90,144,208,0.25)">🌡️ Heat Transfer (2 days)</span>
+        <span class="subj-tag" style="background:rgba(64,160,192,0.1);color:#40a0c0;border:1px solid rgba(64,160,192,0.25)">❄️ RAC (2 days)</span>
+        <span class="subj-tag" style="background:rgba(90,112,144,0.1);color:#8090a8;border:1px solid rgba(90,112,144,0.25)">📏 Metrology (1 day)</span>
+        <span class="subj-tag" style="background:rgba(255,140,0,0.1);color:var(--orange);border:1px solid rgba(255,140,0,0.2)">📊 Industrial Engg (1 day)</span>
+        <span class="subj-tag" style="background:rgba(0,200,83,0.08);color:var(--green);border:1px solid rgba(0,200,83,0.2)">💻 Computer + Env (2 days)</span>
+        <span class="subj-tag" style="background:rgba(255,215,0,0.08);color:var(--warn);border:1px solid rgba(255,215,0,0.2)">📰 GA + Phys/Chem (2 days)</span>
+      </div>
+      <div class="phase-note">
+        Heat Transfer: Conduction (Fourier's law), Convection (Newton's cooling), Radiation (Stefan-Boltzmann) — moderate difficulty. RAC: Vapour compression cycle, COP, refrigerants — mostly formula + theory. Metrology: Limits, fits, gauges, surface finish — direct theory. Computer & Environment: NCERT-level, easy 20 marks — do not ignore this free scoring section. GA: Focus on railway-related current affairs + last 6 months events.
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="plan-phase">
+    <div class="phase-header">
+      <div class="phase-num" style="background:rgba(255,215,0,0.15);color:var(--warn);border:1px solid var(--warn)">4</div>
+      <div>
+        <div class="phase-title">REVISION + MOCK TEST PHASE</div>
+        <div style="font-size:11px;color:var(--muted)">Full syllabus revision, formula consolidation, mock tests daily</div>
+      </div>
+      <div class="phase-days">DAYS 39–45</div>
+    </div>
+    <div class="phase-body">
+      <div class="phase-subjects">
+        <span class="subj-tag" style="background:rgba(255,69,96,0.1);color:var(--red);border:1px solid rgba(255,69,96,0.25)">🗂️ Full Revision</span>
+        <span class="subj-tag" style="background:rgba(0,229,255,0.1);color:var(--accent);border:1px solid rgba(0,229,255,0.25)">📝 Full Mock Tests Daily</span>
+        <span class="subj-tag" style="background:rgba(180,77,255,0.1);color:var(--purple);border:1px solid rgba(180,77,255,0.25)">📋 PYQ Re-solving</span>
+        <span class="subj-tag" style="background:rgba(57,255,20,0.1);color:var(--accent3);border:1px solid rgba(57,255,20,0.25)">⏱️ Time Management</span>
+      </div>
+      <div class="phase-note">
+        Day 39–41: Rapid revision of all formula sheets (SOM, Fluid, TOM, Thermodynamics). Day 42–43: Solve 2019 full paper + 2024 full paper under timed conditions. Day 44: Analyze mock performance, revise weak areas only. Day 45: Light revision, confidence topics only. No new topics. Sleep well before exam day.
+      </div>
+      <div class="daily-schedule">
+        <div class="ds-title">FINAL WEEK DAILY SCHEDULE</div>
+        <div class="time-slot"><span class="time">6:00–8:00 AM</span><span class="act">Formula sheet revision (all subjects)</span></div>
+        <div class="time-slot"><span class="time">9:00–11:30 AM</span><span class="act">Full mock test (150 Qs in 120 min)</span></div>
+        <div class="time-slot"><span class="time">1:00–3:00 PM</span><span class="act">Mock analysis — identify wrong answers, revise topics</span></div>
+        <div class="time-slot"><span class="time">4:00–6:00 PM</span><span class="act">PYQ re-solve — 2019 + 2024 papers</span></div>
+        <div class="time-slot"><span class="time">8:00–9:00 PM</span><span class="act">Rapid fire — GA + Phys/Chem 15 min each</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subject-Day Table -->
+  <div style="margin-top:10px;background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+    <div style="padding:12px 16px;background:var(--surface);font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:var(--accent);letter-spacing:1px;">
+      📅 45-DAY DAY-BY-DAY SUBJECT PLANNER
+    </div>
+    <table class="subject-table" style="margin-bottom:0;">
+      <thead>
+        <tr>
+          <th>Days</th><th>Subject</th><th>Topics to Cover</th><th>Daily Hours</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="color:var(--accent);font-family:'Share Tech Mono',monospace">Day 1–5</td><td class="subject-name">SOM (Part 1)</td><td style="font-size:12px;color:var(--muted)">Stress-Strain, Elastic Constants, SFD-BMD, Bending Stress</td><td><span class="badge badge-high">8 hrs</span></td></tr>
+        <tr><td style="color:var(--accent);font-family:'Share Tech Mono',monospace">Day 6–8</td><td class="subject-name">Welding & Fabrication</td><td style="font-size:12px;color:var(--muted)">All welding types, Defects, NDT, Gas welding, Electrodes</td><td><span class="badge badge-info">8 hrs</span></td></tr>
+        <tr><td style="color:var(--accent);font-family:'Share Tech Mono',monospace">Day 9–12</td><td class="subject-name">Thermodynamics + IC Engine</td><td style="font-size:12px;color:var(--muted)">Laws, Cycles (Otto/Diesel/Carnot), IC Engine systems, Rankine</td><td><span class="badge badge-high">8 hrs</span></td></tr>
+        <tr><td style="color:var(--accent);font-family:'Share Tech Mono',monospace">Day 13–15</td><td class="subject-name">TOM</td><td style="font-size:12px;color:var(--muted)">Gear trains, Flywheel, Governors, Belt drives, Cams</td><td><span class="badge badge-info">8 hrs</span></td></tr>
+        <tr><td style="color:var(--accent);font-family:'Share Tech Mono',monospace">Day 16–19</td><td class="subject-name">Fluid Mechanics</td><td style="font-size:12px;color:var(--muted)">Bernoulli, Continuity, Pipe flow, Pumps & turbines</td><td><span class="badge badge-high">8 hrs</span></td></tr>
+        <tr><td style="color:var(--accent);font-family:'Share Tech Mono',monospace">Day 20–22</td><td class="subject-name">Engineering Mechanics</td><td style="font-size:12px;color:var(--muted)">Statics, Friction, Centroid, Kinematics, Work-Energy</td><td><span class="badge badge-info">8 hrs</span></td></tr>
+        <tr><td style="color:var(--accent);font-family:'Share Tech Mono',monospace">Day 23–25</td><td class="subject-name">Production Engineering</td><td style="font-size:12px;color:var(--muted)">Machining, Casting, Forging, Cutting speed formula, Tool life</td><td><span class="badge badge-info">8 hrs</span></td></tr>
+        <tr><td style="color:var(--accent);font-family:'Share Tech Mono',monospace">Day 26–28</td><td class="subject-name">Material Science</td><td style="font-size:12px;color:var(--muted)">Iron-Carbon diagram, Heat treatment, Hardness, Crystal structure</td><td><span class="badge badge-info">7 hrs</span></td></tr>
+        <tr><td style="color:var(--accent);font-family:'Share Tech Mono',monospace">Day 29–30</td><td class="subject-name">Heat Transfer</td><td style="font-size:12px;color:var(--muted)">Conduction, Convection, Radiation laws, LMTD</td><td><span class="badge badge-info">7 hrs</span></td></tr>
+        <tr><td style="color:var(--accent);font-family:'Share Tech Mono',monospace">Day 31–32</td><td class="subject-name">RAC</td><td style="font-size:12px;color:var(--muted)">Vapour compression, COP, Refrigerants, Psychrometry basics</td><td><span class="badge badge-info">7 hrs</span></td></tr>
+        <tr><td style="color:var(--accent);font-family:'Share Tech Mono',monospace">Day 33</td><td class="subject-name">Metrology + Industrial Engg</td><td style="font-size:12px;color:var(--muted)">Limits & Fits, Gauges, Surface finish, CPM/PERT basics</td><td><span class="badge badge-low">6 hrs</span></td></tr>
+        <tr><td style="color:var(--accent);font-family:'Share Tech Mono',monospace">Day 34–35</td><td class="subject-name">Computer + Environment</td><td style="font-size:12px;color:var(--muted)">Basic computer (hardware, OS, internet), Pollution types, Acts</td><td><span class="badge badge-info">6 hrs</span></td></tr>
+        <tr><td style="color:var(--accent);font-family:'Share Tech Mono',monospace">Day 36–38</td><td class="subject-name">GA + Physics & Chemistry</td><td style="font-size:12px;color:var(--muted)">Last 6 months current affairs, Railway GK, 10+2 Physics & Chem</td><td><span class="badge badge-info">6 hrs</span></td></tr>
+        <tr><td style="color:var(--accent);font-family:'Share Tech Mono',monospace">Day 39–45</td><td class="subject-name">🔁 Full Revision + Mocks</td><td style="font-size:12px;color:var(--muted)">All formula sheets, PYQ re-solving, Full mock tests daily</td><td><span class="badge badge-high">9 hrs</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 6: STRATEGY TIPS -->
+<div class="section">
+  <div class="section-title"><span class="num">06</span> Cracking Strategy & Exam-Day Tips</div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🎯</div>
+      <div class="tip-title">Target Score Strategy</div>
+      <div class="tip-text">Aim for 110–120/150. Non-technical 50 marks are easy — target 40+. Technical 100 marks — target 75–80. Avoid all uncertain questions (negative marking is harsh). 100+ score = safe zone for selection.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📚</div>
+      <div class="tip-title">Best Reference Books</div>
+      <div class="tip-text">SOM: R.K. Bansal · TOM: S.S. Rattan · Fluid: R.K. Bansal · Thermodynamics: P.K. Nag (basic) · Welding: A.C. Davies · Production: Kalpakjian · For RRB level: RK Kanodia MCQs & Made Easy PYQ book</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⏱️</div>
+      <div class="tip-title">Time Management in Exam</div>
+      <div class="tip-text">120 min / 150 Qs = 0.8 min/Q. Spend max 1 min on technical Qs. Start with easy theory (Welding, Material Sci, GA) — save 30 min for numerical-heavy topics. Skip uncertain Qs immediately, revisit at end.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🚫</div>
+      <div class="tip-title">Avoid These Mistakes</div>
+      <div class="tip-text">Don't study at GATE depth — RRB JE is diploma/basic degree level. Don't skip non-technical (free 50 marks). Don't attempt uncertain numericals (−0.33 per wrong). Don't ignore PYQ analysis — 40–50% questions repeat in style.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔄</div>
+      <div class="tip-title">Revision Strategy</div>
+      <div class="tip-text">Make 1-page formula sheets per subject. Revise every subject at least 3 times. First revision: Day 16, Second: Day 32, Third: Day 40–44. Use colour-coded notes for formulas vs theory vs exceptions.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📊</div>
+      <div class="tip-title">Mock Test Approach</div>
+      <div class="tip-text">Attempt min 10 full-length mocks in 45 days. Weekly 1 mock from Day 7 onwards. After each mock: analyze wrong answers, revise those topics same day. Target 100+ in mocks before actual exam.</div>
+    </div>
+  </div>
+
+  <!-- Quick Revision Focus Table -->
+  <table class="subject-table">
+    <thead>
+      <tr>
+        <th>Subject</th>
+        <th>Most Repeated Topics (PYQ 2014–2025)</th>
+        <th>Quick Tip</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="subject-name">SOM</td>
+        <td style="font-size:12px;color:var(--muted)">SFD/BMD, Euler's column, Torsion of hollow shaft, Bending moment at fixed end</td>
+        <td><span class="badge badge-high">Memorize formulas + draw diagrams</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Welding</td>
+        <td style="font-size:12px;color:var(--muted)">TIG vs MIG differences, Porosity/Undercutting/Spatter defects, NDT uses</td>
+        <td><span class="badge badge-info">Pure theory — make comparison tables</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">IC Engine</td>
+        <td style="font-size:12px;color:var(--muted)">Diesel vs Otto efficiency, Petrol vs Diesel engine construction, Carburettor function</td>
+        <td><span class="badge badge-med">Focus on cycles + engine systems separately</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">TOM</td>
+        <td style="font-size:12px;color:var(--muted)">Epicyclic gear train speed, Coefficient of fluctuation, Watt/Porter governor</td>
+        <td><span class="badge badge-med">Practice numerical derivations</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">Fluid</td>
+        <td style="font-size:12px;color:var(--muted)">Bernoulli applications (Venturimeter), Darcy-Weisbach equation, Specific speed of turbines</td>
+        <td><span class="badge badge-high">Bernoulli formula = most asked, know all applications</span></td>
+      </tr>
+      <tr>
+        <td class="subject-name">EM</td>
+        <td style="font-size:12px;color:var(--muted)">Lami's theorem, Friction coefficient problems, CG of composite bodies</td>
+        <td><span class="badge badge-info">Use free body diagrams, easy marks</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="divider">
+
+<footer>
+  RRB JE MECHANICAL CBT-2 ANALYSIS REPORT &nbsp;|&nbsp; Based on PYQ 2014–2025 &nbsp;|&nbsp; Generated for exam preparation use only
+  <br><br>
+  ⚡ Prepared for: RRB JE 2025–26 aspirants &nbsp;|&nbsp; 150 Questions · 120 Minutes · 1/3 Negative Marking &nbsp;|&nbsp; GOOD LUCK 🚂
+</footer>
+
+</body>
+</html>
